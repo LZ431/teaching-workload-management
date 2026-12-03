@@ -1,0 +1,125 @@
+软件项目管理实验3
+任务2：Git仓库创建及工作流
+操作记录日期：2026-12-03
+
+仓库目录：
+C:\Users\刘\Desktop\软件项目管理\教学工作量管理系统-Git实验
+
+一、环境检查
+
+命令：
+git --version
+
+结果：
+git version 2.54.0.windows.1
+
+本地仓库提交身份：
+user.name=成员B
+user.email=member-b@example.com
+
+二、创建仓库
+
+命令：
+git init -b main
+
+结果：
+Initialized empty Git repository in
+C:/Users/刘/Desktop/软件项目管理/教学工作量管理系统-Git实验/.git/
+
+三、查看未跟踪文件
+
+命令：
+git status
+
+结果：
+On branch main
+
+No commits yet
+
+Untracked files:
+  .gitignore
+  README.md
+  教学工作量管理系统需求说明.md
+  配置管理计划.md
+
+nothing added to commit but untracked files present
+
+四、暂存文档
+
+命令：
+git add README.md 配置管理计划.md 教学工作量管理系统需求说明.md .gitignore
+
+暂存后执行 git status --short，结果为：
+A  .gitignore
+A  README.md
+A  教学工作量管理系统需求说明.md
+A  配置管理计划.md
+
+五、完成第一次提交
+
+命令：
+git commit -m "docs: 建立教学工作量管理系统初始文档"
+
+结果：
+[main (root-commit) 5a03fd2] docs: 建立教学工作量管理系统初始文档
+ 4 files changed, 96 insertions(+)
+
+六、修改需求文档
+
+将“教学工作量管理系统需求说明.md”从v0.1修改为v0.2，补充：
+1. 工作量审核和退回规则；
+2. 按学期和院系统计、导出的要求；
+3. 理论课、实验课和实践教学的系数规则；
+4. 教师、教务人员、院系负责人的验收要求。
+
+修改后执行：
+git status
+
+结果：
+On branch main
+Changes not staged for commit:
+  modified:   教学工作量管理系统需求说明.md
+
+执行：
+git diff -- 教学工作量管理系统需求说明.md
+
+结果中可以看到版本号由v0.1变为v0.2，并新增了审核、导出、系数维护和验收要求。
+
+七、暂存并完成第二次提交
+
+命令：
+git add 教学工作量管理系统需求说明.md
+git commit -m "docs: 补充教学工作量统计与审核需求"
+
+结果：
+[main e75fab9] docs: 补充教学工作量统计与审核需求
+ 1 file changed, 17 insertions(+), 6 deletions(-)
+
+八、查看提交历史
+
+命令：
+git log --oneline --decorate --graph --all --stat
+
+结果：
+* e75fab9 (HEAD -> main) docs: 补充教学工作量统计与审核需求
+|  教学工作量管理系统需求说明.md | 23 +++++++++++++++++------
+|  1 file changed, 17 insertions(+), 6 deletions(-)
+* 5a03fd2 docs: 建立教学工作量管理系统初始文档
+   .gitignore                    | 11 +++++++++++
+   README.md                     | 19 +++++++++++++++++++
+   教学工作量管理系统需求说明.md | 31 +++++++++++++++++++++++++++++++
+   配置管理计划.md               | 35 +++++++++++++++++++++++++++++++++++
+   4 files changed, 96 insertions(+)
+
+九、检查最终状态
+
+命令：
+git status
+
+结果：
+On branch main
+nothing to commit, working tree clean
+
+任务2结论：
+已经完成本地Git仓库初始化、文档暂存、两次有效提交、修改差异检查和历史记录查看。
+工作区没有未提交的改动，可作为后续远程仓库、克隆、分支和标签任务的基础。

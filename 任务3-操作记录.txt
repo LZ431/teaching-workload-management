@@ -1,0 +1,75 @@
+软件项目管理实验3
+任务3：Git远程仓库
+操作记录日期：2026-12-10
+
+一、GitHub登录
+
+命令：
+gh auth status
+
+结果：
+Logged in to github.com account LZ431
+Git operations protocol: https
+
+二、创建远程仓库
+
+命令：
+gh repo create teaching-workload-management --private --source=. --remote=origin --push
+
+结果：
+https://github.com/LZ431/teaching-workload-management
+To https://github.com/LZ431/teaching-workload-management.git
+ * [new branch]      HEAD -> main
+branch 'main' set up to track 'origin/main'.
+
+三、检查远程地址
+
+命令：
+git remote -v
+
+结果：
+origin  https://github.com/LZ431/teaching-workload-management.git (fetch)
+origin  https://github.com/LZ431/teaching-workload-management.git (push)
+
+四、检查分支跟踪状态
+
+命令：
+git status --short --branch
+
+结果：
+## main...origin/main
+
+五、检查本地与远程提交
+
+命令：
+git log --oneline --decorate --graph --all
+
+结果：
+* 30d3b27 (HEAD -> main, origin/main) docs: 添加任务2提交历史截图
+* b8f887f docs: 添加任务2操作记录
+* e75fab9 docs: 补充教学工作量统计与审核需求
+* 5a03fd2 docs: 建立教学工作量管理系统初始文档
+
+六、检查远程main分支
+
+命令：
+git ls-remote --heads origin
+
+结果：
+30d3b274ff1d4957593a2f637063750bce4ed453  refs/heads/main
+
+七、检查仓库信息
+
+命令：
+gh repo view --json nameWithOwner,url,visibility,defaultBranchRef,viewerPermission
+
+结果：
+仓库名称：LZ431/teaching-workload-management
+仓库地址：https://github.com/LZ431/teaching-workload-management
+可见性：PRIVATE
+默认分支：main
+当前账号权限：ADMIN
+
+任务3结论：
+GitHub私有远程仓库已经创建，本地main分支已推送并与origin/main建立跟踪关系。
+远程仓库可以看到原有提交历史，后续组员可被邀请为Collaborator后克隆仓库。
